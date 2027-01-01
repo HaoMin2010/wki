@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "voorbeeld", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "8123", "--bind", "127.0.0.1", "--directory", "voorbeeld"], "port": 8123 },
+    { "name": "testsite", "runtimeExecutable": "node", "runtimeArgs": ["gereedschap/testserver.mjs"], "port": 8124 }
+  ]
+}

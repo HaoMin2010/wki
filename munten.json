@@ -1,0 +1,68 @@
+[
+  {
+    "code": "WKI5555",
+    "waarde": 200,
+    "reeks": 1,
+    "test": false
+  },
+  {
+    "code": "WKI1828",
+    "waarde": 100,
+    "reeks": 1,
+    "test": false
+  },
+  {
+    "code": "WKI0963",
+    "waarde": 50,
+    "reeks": 1,
+    "test": false
+  },
+  {
+    "code": "WKI3846",
+    "waarde": 20,
+    "reeks": 1,
+    "test": false
+  },
+  {
+    "code": "WKI1806",
+    "waarde": 10,
+    "reeks": 1,
+    "test": false
+  },
+  {
+    "code": "WKI1991",
+    "waarde": 200,
+    "reeks": 2,
+    "test": false
+  },
+  {
+    "code": "WKI6087",
+    "waarde": 100,
+    "reeks": 2,
+    "test": false
+  },
+  {
+    "code": "WKI5743",
+    "waarde": 50,
+    "reeks": 2,
+    "test": false
+  },
+  {
+    "code": "WKI0644",
+    "waarde": 20,
+    "reeks": 2,
+    "test": false
+  },
+  {
+    "code": "WKI4134",
+    "waarde": 10,
+    "reeks": 2,
+    "test": false
+  },
+  {
+    "code": "WKIT520",
+    "waarde": 200,
+    "reeks": 1,
+    "test": true
+  }
+]

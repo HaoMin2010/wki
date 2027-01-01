@@ -1,0 +1,20 @@
+# Vraagt elke dag de munten op. Dat telt als activiteit voor Supabase.
+# Lukt het niet, dan mislukt deze taak en stuurt GitHub een mail.
+name: Dagelijkse controle
+on:
+  schedule:
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          url=$(jq -r .supabaseUrl instellingen.json)
+          sleutel=$(jq -r .supabaseSleutel instellingen.json)
+          curl --fail --silent --show-error --retry 3 --max-time 30 -X POST "$url/rest/v1/rpc/openbaar" \
+            -H "apikey: $sleutel" -H "Content-Type: application/json" -d '{}' | jq -e 'length == 10' \
+            || { echo "::error::De database antwoordt niet goed. Kijk op supabase.com/dashboard of het project gepauzeerd is en kies Restore."; exit 1; }

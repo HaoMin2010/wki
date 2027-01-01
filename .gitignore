@@ -1,0 +1,10 @@
+# Sleutels, stickers en wachtwoorden: nooit in Git
+geheim/
+.env*
+*.pdf
+
+node_modules/
+dist/
+dist-test/
+kaart/bron/
+.claude/settings.local.json
