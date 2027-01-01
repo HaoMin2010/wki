@@ -94,6 +94,8 @@ main { max-width: 1240px; margin: auto; padding: 8px 18px 56px; }
 .stappen .nr { position: absolute; left: 0; top: 0; width: 35px; height: 35px; display: grid; place-items: center; border-radius: 50%; background: var(--k); color: #fff; font-weight: 750; }
 .r1 .stappen .nr { color: var(--inkt); }
 .stappen .start .nr { background: var(--land); box-shadow: inset 0 0 0 4px var(--k); }
+.stappen .einde .nr { background: var(--inkt); color: #fff; font-size: 1.3rem; }
+.reeks li a.vervallen .munt { opacity: .4; }
 .stappen .leuk { font-weight: 750; font-size: 1.15rem; line-height: 1.3; }
 .stappen blockquote { margin: 4px 0 0; font-size: 1.1rem; overflow-wrap: anywhere; }
 .stappen time { font-size: .9rem; color: var(--inkt-zacht); }

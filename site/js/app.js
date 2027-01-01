@@ -34,7 +34,7 @@ function schermThuis() {
   const munten = staat.munten, b = bezocht(munten), stand = munten.map(m => ({ m, r: reken(m) })), actief = stand.filter(q => q.m.vondsten.length);
   const teller = el('div', { class: 'teller' }, el('p', {}, el('b', {}, getal(b.size)), el('span', {}, tn('pcs', b.size))), el('p', {}, el('b', {}, `${provinciesVan(b)}/12`), el('span', {}, tn('prov', provinciesVan(b)))));
   const kiezer = el('section', { class: 'sectie' }, el('h2', {}, t('kies')), [1, 2].map(n => el('div', { class: `reeks r${n}` }, el('h3', {}, t('reeks', { n })),
-    el('ul', {}, munten.filter(m => m.reeks === n).map(m => el('li', {}, el('a', { href: adres(m.code), 'aria-label': muntVol(m) }, muntSvg(m, 54))))))));
+    el('ul', {}, munten.filter(m => m.reeks === n).map(m => el('li', {}, el('a', { href: adres(m.code), 'aria-label': m.geblokkeerd ? `${muntVol(m)}, ${t('vervallen')}` : muntVol(m), class: m.geblokkeerd ? 'vervallen' : null }, muntSvg(m, 54), m.geblokkeerd ? el('span', {}, t('vervallen')) : null)))))));
   const thuis = el('div', { class: 'thuis' }, el('div', { class: 'intro' }, intro(), actief.length ? teller : null), kaartvak(maakKaart({ munten })),
     actief.length ? null : el('section', { class: 'sectie melding' }, el('strong', {}, t('leeg')), t('leegUitleg')), kiezer);
   if (!actief.length) { thuis.append(el('section', { class: 'sectie' }, eerlijk())); return [thuis]; }
@@ -67,8 +67,9 @@ function schermSpoor(m) {
   const uitleg = () => el('div', { class: 'melding ruimte' }, el('strong', {}, t('zelf')), t('dicht'));
   if (m.test) boven.append(el('p', {}, el('span', { class: 'test' }, t('testmunt'))));
   if (staat.startKlaar) boven.append(el('p', { class: 'melding ruimte', role: 'status' }, t('startKlaar')));
-  if (staat.mag && !staat.mag.ok) { const f = misvak(staat.mag); f.classList.add('ruimte'); boven.append(f); }
-  if (!gestart) { if (!staat.mag) boven.append(el('p', {}, t('nietGestart'))); return [el('div', { class: `spoor r${m.reeks}` }, boven, kaartvak(maakKaart({ munten: [m], alle: staat.munten })))]; }
+  if (m.geblokkeerd) boven.append(el('div', { class: 'melding ruimte' }, el('strong', {}, t('misBlok')), t(gestart ? 'misBlokUitleg' : 'blokGeenStart')));
+  else if (staat.mag && !staat.mag.ok) { const f = misvak(staat.mag); f.classList.add('ruimte'); boven.append(f); }
+  if (!gestart) { if (!staat.mag && !m.geblokkeerd) boven.append(el('p', {}, t('nietGestart'))); return [el('div', { class: `spoor r${m.reeks}` }, boven, kaartvak(maakKaart({ munten: [m], alle: staat.munten })))]; }
   boven.append(el('div', { class: 'cijfers' }, el('p', {}, el('b', {}, km(r.gereisd)), el('span', {}, t('gereisd'))), el('p', {}, el('b', {}, getal(r.vinders)), el('span', {}, tn('vinderLabel', r.vinders))), el('p', {}, el('b', {}, km(r.verst)), el('span', {}, t('vanStart')))));
   const kaart = maakKaart({ munten: [m], spoor: m, alle: staat.munten }), vak = kaartvak(kaart), bij = el('span', { role: 'status' });
   let stop = null;
@@ -80,7 +81,8 @@ function schermSpoor(m) {
   opruimen.push(() => stop?.());
   if (m.vondsten.length > 1) vak.insertBefore(el('div', { class: 'speel' }, knop, bij), vak.lastChild);
   const lijst = el('ol', { class: 'stappen' }, m.vondsten.map((s, i) => el('li', { class: s.start ? 'start' : null }, el('span', { class: 'nr', 'aria-hidden': 'true' }, i || ''), stapTekst(s), el('div', {}, el('time', { datetime: s.tijd }, tijdstip(s.tijd))))).reverse());
-  return [el('div', { class: `spoor r${m.reeks}` }, boven, vak, el('section', { class: 'sectie' }, el('h2', {}, t('stappen')), lijst, uitleg()))];
+  if (m.geblokkeerd) lijst.prepend(el('li', { class: 'einde' }, el('span', { class: 'nr', 'aria-hidden': 'true' }, '×'), el('p', { class: 'leuk' }, t('blokKop')), el('p', {}, t('blokEinde'))));
+  return [el('div', { class: `spoor r${m.reeks}` }, boven, vak, el('section', { class: 'sectie' }, el('h2', {}, t('stappen')), lijst, m.geblokkeerd ? null : uitleg()))];
 }
 
 /* ---------- na het scannen ---------- */

@@ -13,6 +13,7 @@ Vraag akkoord voordat je iets online zet, pusht, in Supabase verandert of gegeve
 - De site vraagt bezoekers om eerlijk te spelen en niets te manipuleren.
 - GitHub-gebruikersnaam: HaoMin2010, dus de site komt op https://haomin2010.github.io/wki/
 - Wachttijd: 12 uur per munt per toestel. Een andere munt op hetzelfde toestel mag meteen, en andere toestellen mogen onbeperkt. Dit vervangt de 12 uur per munt uit de masterprompt. Het toestel is een willekeurig nummer in localStorage, niet het IP-adres (op een markt delen veel mensen er een). Staat op één plek: `prive.wachttijd()` in `01_basis.sql`.
+- Een geblokkeerde munt is vervallen: zijn spoor blijft te volgen tot de blokkade, met de melding "Ik ben geblokkeerd en vervallen". Hij blijft meetellen in de strijd.
 - Er is één testmunt met code `WKIT` + 3 cijfers (zie `munten.json`). Hij telt nergens mee en is alleen via zijn eigen adres te zien.
 
 ## Waar staat wat

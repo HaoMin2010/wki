@@ -128,6 +128,19 @@ try {
     await keur('Goedkeuren: Berichtje'); await tot(`!document.querySelector('.lijst').innerText.includes('onerror')`);
     await ga(`/wki/${M.code}/`); await ziet('Leuk, <b>Jan</b> heeft mij gevonden!'); await ziet(KWAAD); assert.equal(await js(`document.querySelectorAll('main img, .leuk b').length`), 0);
   });
+  await stap('geblokkeerde munt: spoor blijft te volgen, met de melding dat hij vervallen is', async () => {
+    const echt = geheim.find(m => !m.test && m.waarde === 200 && m.reeks === 1);
+    const knopVan = (code, tekst) => `[...document.querySelectorAll('.kaartje')].filter(k => k.innerText.includes('${code}')).flatMap(k => [...k.querySelectorAll('button')]).find(b => b.textContent === '${tekst}' && !b.disabled)`;
+    const zet = async (code, knop, daarna) => { await tot(`!!${knopVan(code, knop)}`, knop); await js(`${knopVan(code, knop)}.click()`); await tot(`!!${knopVan(code, daarna)}`, daarna); };
+    await ga('/wki/beheer/'); await ziet('Testmunt'); await zet(M.code, 'Blokkeren', 'Deblokkeren'); await zet(echt.code, 'Blokkeren', 'Deblokkeren');
+    await ga(`/wki/${M.code}/`); await ziet('Ik ben geblokkeerd en vervallen.'); await ziet('Hier stopt mijn spoor.'); await ziet('heeft mij gevonden!'); await ziet('Hier begon mijn reis'); await past(); await foto('geblokkeerd');
+    assert.equal(await js(`document.querySelector('.stappen li').className`), 'einde'); assert.ok(!(await js('document.body.innerText')).includes('Scan mijn QR-sticker'));
+    await js(`document.querySelector('.stappen').scrollIntoView()`); await foto('geblokkeerd-spoor');
+    await scan(); await ziet('kun je mij niet meer op de kaart zetten'); assert.equal(await js(`!document.querySelector('.blad') && document.body.innerText.split('Ik ben geblokkeerd').length`), 2);
+    await ga('/wki/'); await tot(`document.querySelectorAll('.reeks a.vervallen').length === 1`); await past(); await js(`document.querySelector('.reeks').scrollIntoView()`); await foto('thuis-vervallen');
+    await ga('/wki/beheer/'); await ziet('Testmunt'); await zet(M.code, 'Deblokkeren', 'Blokkeren'); await zet(echt.code, 'Deblokkeren', 'Blokkeren');
+    await ga(`/wki/${M.code}/`); await ziet('Scan mijn QR-sticker'); assert.ok(!(await js('document.body.innerText')).includes('vervallen'));
+  });
   await stap('vondst verwijderen met bevestiging', async () => {
     await ga('/wki/beheer/'); await ziet('Testmunt');
     await js(`(() => { const k = [...document.querySelectorAll('.kaartje')].find(k => k.innerText.includes('${M.code}')); k.querySelector('details').open = true; [...k.querySelectorAll('.klein-knop.weg')].at(-1).click(); })()`);
