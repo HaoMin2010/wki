@@ -84,7 +84,14 @@ function schermSpoor(m) {
 }
 
 /* ---------- na het scannen ---------- */
-const GPS = { geweigerd: 'gpsGeweigerd', geen_signaal: 'gpsGeen', geen_gps: 'gpsGeen', te_lang: 'gpsLang', onnauwkeurig: 'gpsOn', water: 'gpsWater', net: 'misNet' };
+// Kiest iemand "geschat" of "blokkeren", dan mag een site niet zelf opnieuw om de exacte locatie vragen. Dat kan alleen via de instellingen.
+const toestel = /Android/i.test(navigator.userAgent) ? 'Android' : /iPhone|iPad/i.test(navigator.userAgent) ? 'Iphone' : 'Ander';
+function gpsvak(fout) {
+  const vak = foutvak(GPS[fout] || 'gpsGeen');
+  if (fout === 'geschat' || fout === 'geweigerd') vak.append(el('ol', {}, TEKST[taal]['exact' + toestel].map(s => el('li', {}, s))));
+  return vak;
+}
+const GPS = { geschat: 'gpsGeschat', geweigerd: 'gpsGeweigerd', geen_signaal: 'gpsGeen', geen_gps: 'gpsGeen', te_lang: 'gpsLang', onnauwkeurig: 'gpsOn', water: 'gpsWater', net: 'misNet' };
 async function bepaal() {
   staat.bezig = true; staat.gpsFout = null; staat.pinFout = null; teken();
   let uit;
@@ -120,9 +127,9 @@ function schermScan(m) {
     inv.value = staat[naam]; tel();
     return el('div', { class: 'veld' }, el('label', { for: 'v-' + naam }, t(naam), teller), inv);
   };
-  if (staat.gpsFout) blad.append(foutvak(GPS[staat.gpsFout] || 'gpsGeen'));
+  if (staat.gpsFout) blad.append(gpsvak(staat.gpsFout));
   if (staat.pinFout) blad.append(misvak(staat.pinFout));
-  if (!staat.plek) blad.append(el('p', {}, t('waarom')), el('button', { class: 'knop', type: 'button', disabled: staat.bezig, onclick: bepaal }, t(staat.bezig ? 'zoekt' : staat.gpsFout ? 'opnieuw' : 'zoek')));
+  if (!staat.plek) blad.append(el('p', {}, t('waarom')), el('p', {}, el('strong', {}, t('kiesExact'))), el('button', { class: 'knop', type: 'button', disabled: staat.bezig, onclick: bepaal }, t(staat.bezig ? 'zoekt' : staat.gpsFout ? 'opnieuw' : 'zoek')));
   else {
     const g = geo.gebieden.get(staat.plek.postcode);
     blad.append(el('div', { class: 'plek', tabindex: -1 }, t('jeBent'), el('b', {}, g ? g.p : land(staat.plek.land)), g ? `${g.l}, ${g.v}` : ''));

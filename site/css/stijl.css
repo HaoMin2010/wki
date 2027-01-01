@@ -155,6 +155,8 @@ footer .demo a { display: inline-block; padding: 9px 14px 9px 0; }
 .ruimte { margin-top: 20px; } .ruimte-groot { margin-top: 40px; } .groter { font-size: 1.2rem; } .onder-kop { margin-top: 6px; }
 .fout { background: #fff; border: 3px solid var(--fout); border-radius: var(--rond); padding: 14px 16px; }
 .fout strong { display: block; }
+.fout ol { margin: 10px 0 0; padding-left: 1.3em; list-style: decimal; }
+.fout li + li { margin-top: 6px; }
 .laden { padding: 40px 0; color: var(--inkt-zacht); }
 .tekst h2 { margin-top: 34px; } .tekst p, .tekst li { margin-top: 10px; max-width: 62ch; } .tekst ul { list-style: disc; padding-left: 22px; }
 .veld input[type=email], .veld input[type=password] { min-height: 50px; }

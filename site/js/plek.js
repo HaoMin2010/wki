@@ -69,12 +69,14 @@ export function maakZoeker(laad) {
 
   // Is de gps onnauwkeurig, dan telt de plek alleen als het hele cirkeltje eromheen hetzelfde antwoord geeft.
   return async function zoek({ lat, lon, nauw }) {
-    if (!(nauw <= 5000)) return { fout: 'onnauwkeurig' };
+    // Vanaf een kilometer deelt de telefoon bijna zeker alleen een geschatte locatie. De browser vertelt dat niet.
+    const vaag = { fout: nauw >= 1000 ? 'geschat' : 'onnauwkeurig' };
+    if (!(nauw <= 5000)) return vaag;
     const hier = await punt(lat, lon);
     if (nauw <= 100) return hier;
     for (let i = 0; i < 8; i++) {
       const h = i * Math.PI / 4, q = await punt(lat + Math.sin(h) * nauw / 111320, lon + Math.cos(h) * nauw / (111320 * Math.cos(lat * Math.PI / 180)));
-      if (q.postcode !== hier.postcode || q.land !== hier.land) return { fout: 'onnauwkeurig' };
+      if (q.postcode !== hier.postcode || q.land !== hier.land) return vaag;
     }
     return hier;
   };
@@ -86,6 +88,6 @@ export function vraagGps() {
     navigator.geolocation.getCurrentPosition(
       p => goed({ lat: p.coords.latitude, lon: p.coords.longitude, nauw: p.coords.accuracy }),
       e => mis({ 1: 'geweigerd', 2: 'geen_signaal', 3: 'te_lang' }[e.code] || 'geen_signaal'),
-      { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
+      { enableHighAccuracy: true, accuracyMode: 'precise', timeout: 20000, maximumAge: 0 });
   });
 }

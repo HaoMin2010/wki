@@ -44,7 +44,7 @@ test('buitenland', async () => {
 test('onnauwkeurige gps', async () => {
   assert.deepEqual(await op(52.0907, 5.1214, 900), { fout: 'onnauwkeurig' });
   assert.deepEqual(await op(50.9413, 6.9583, 2000), { land: 'DE' });
-  assert.deepEqual(await op(48.85, 2.29, 20000), { fout: 'onnauwkeurig' });
+  assert.deepEqual(await op(48.85, 2.29, 20000), { fout: 'geschat' });
   assert.deepEqual(await op(52.0907, 5.1214, NaN), { fout: 'onnauwkeurig' });
 });
 test('elk middelpunt van alle 4071 postcodes komt op zichzelf uit', async () => {

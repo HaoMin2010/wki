@@ -41,6 +41,7 @@ try {
   await p('Emulation.setDeviceMetricsOverride', { width: 360, height: 780, deviceScaleFactor: 2, mobile: true });
   await p('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
   await p('Emulation.setLocaleOverride', { locale: 'nl-NL' });
+  await p('Emulation.setUserAgentOverride', { userAgent: 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36' });
   const js = async x => { const r = await p('Runtime.evaluate', { expression: x, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description); return r.result.value; };
   const tot = async (x, wat = x) => { for (let i = 0; i < 150; i++) { if (await js(x).catch(() => false)) return; await wacht(80); } throw new Error(`wacht te lang op: ${wat}\n--- scherm:\n${await js('document.body.innerText')}\n--- klachten: ${klachten.join('\n')}`); };
   const ziet = s => tot(`document.querySelector('main').innerText.includes(${JSON.stringify(s)})`, s);
@@ -85,8 +86,9 @@ try {
   await stap('foutmeldingen voor gps', async () => {
     await scan(); await ziet('Je hebt mij gevonden!'); await foto('scan');
     assert.ok(!verkeer.some(v => v.url.includes('geolocation')));
-    await cdp('Browser.setPermission', { permission: { name: 'geolocation' }, setting: 'denied', origin: U }); await klik('Bepaal mijn postcode'); await ziet('Ik mag je locatie niet zien.');
-    await gps(52.0907, 5.1214, 1500); await klik('Probeer opnieuw'); await ziet('Je locatie is nog te onnauwkeurig.');
+    await cdp('Browser.setPermission', { permission: { name: 'geolocation' }, setting: 'denied', origin: U }); await ziet('Kies dan je exacte locatie.'); await klik('Bepaal mijn postcode'); await ziet('Ik mag je locatie niet zien.'); await ziet('Machtigingen resetten');
+    await gps(52.0907, 5.1214, 2000); await klik('Probeer opnieuw'); await ziet('Ik krijg alleen je geschatte locatie.'); await ziet('Tik op het icoontje links van het webadres.'); await past(); await foto('geschat');
+    await gps(52.0907, 5.1214, 900); await klik('Probeer opnieuw'); await ziet('Je locatie is nog te onnauwkeurig.');
     await gps(52.75, 5.35); await klik('Probeer opnieuw'); await ziet('Je bent op het water.');
     await gps(50.9413, 6.9583); await klik('Probeer opnieuw'); await ziet('Duitsland');
     await gps(52.0907, 5.1214); await klik('Opnieuw bepalen'); await ziet('3512'); await ziet('Speel niet vals en manipuleer niets.'); await past();
