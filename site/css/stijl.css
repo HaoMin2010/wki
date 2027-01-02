@@ -165,6 +165,7 @@ footer .demo a { display: inline-block; padding: 9px 14px 9px 0; }
 .spring { display: flex; flex-wrap: wrap; gap: 4px 24px; max-width: none !important; } .spring a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; }
 
 /* spelregels */
+.oproep { margin-top: 32px; padding: 24px 22px; } .oproep p { margin-top: 10px; }
 .spel { max-width: 980px; margin-top: 30px; }
 .spel h2, .tekst h2.groot { font-size: clamp(2.1rem, 9vw, 3.2rem); font-weight: 850; letter-spacing: -.03em; }
 .tekst h2.groot { margin-top: 64px; }
