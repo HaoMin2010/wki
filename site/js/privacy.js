@@ -8,7 +8,7 @@ const ccby = () => naar('https://creativecommons.org/licenses/by/4.0/deed.nl', '
 // Een lijst wordt een opsomming, een functie geeft de stukjes van een zin met links erin.
 const INHOUD = {
   nl: ['Privacy en bronnen', [
-    ['Wie ik ben', () => ['Ik ben de maker van Waar kom ik?, op GitHub bekend als HaoMin2010. Ik doe dit als hobby en ben verantwoordelijk voor je gegevens. Je bereikt mij via ', mail(), '.']],
+    ['Wie ik ben', () => ['Ik ben Hao Min Arnts, de maker van Waar kom ik?. Ik doe dit als hobby en ben verantwoordelijk voor je gegevens. Je bereikt mij via ', mail(), '.']],
     ['Wat ik bewaar', ['De 4 cijfers van je postcode, of het land als je in het buitenland bent.', 'De datum en tijd waarop je de munt op de kaart zette.', 'Je naam en berichtje, als je die invult. Dat hoeft niet.']],
     ['Wat iedereen kan zien', 'Je postcode of land, de datum en de tijd staan meteen openbaar op de site. Je naam en berichtje pas nadat ik ze heb bekeken. Gebruik liever een bijnaam, en zet geen gegevens van jezelf of een ander in je berichtje.'],
     ['Jonger dan 16?', 'Laat je naam en berichtje dan leeg, of vraag eerst toestemming aan een ouder of verzorger.'],
@@ -28,7 +28,7 @@ const INHOUD = {
     ['Laatst bijgewerkt', '2 januari 2027'],
   ]],
   en: ['Privacy and sources', [
-    ['Who I am', () => ['I am the maker of Waar kom ik?, known on GitHub as HaoMin2010. This is a hobby project and I am responsible for your data. You can reach me at ', mail(), '.']],
+    ['Who I am', () => ['I am Hao Min Arnts, the maker of Waar kom ik?. This is a hobby project and I am responsible for your data. You can reach me at ', mail(), '.']],
     ['What I store', ['The 4 digits of your postcode, or the country if you are abroad.', 'The date and time you put the coin on the map.', 'Your name and message, if you enter them. You do not have to.']],
     ['What everyone can see', 'Your postcode or country, the date and the time are public on the site straight away. Your name and message only after I have reviewed them. Please use a nickname, and do not put personal details of yourself or anyone else in your message.'],
     ['Under 16?', 'Leave your name and message empty, or ask a parent or guardian for permission first.'],

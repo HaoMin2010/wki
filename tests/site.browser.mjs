@@ -152,7 +152,7 @@ try {
   });
   await stap('404, privacy en Engels', async () => {
     const voor = klachten.length; await ga('/wki/bestaat-niet'); await ziet('Deze pagina bestaat niet.'); klachten.splice(voor); // de 404 zelf hoort zo
-    await ga('/wki/privacy/'); await ziet('Je vondst laten verwijderen'); for (const s of ['Wie ik ben', 'gerechtvaardigd belang', 'jouw toestemming', 'Jonger dan 16?', 'Autoriteit Persoonsgegevens', 'Singapore', 'Iets melden']) await ziet(s); await foto('privacy');
+    await ga('/wki/privacy/'); await ziet('Je vondst laten verwijderen'); for (const s of ['Ik ben Hao Min Arnts', 'gerechtvaardigd belang', 'jouw toestemming', 'Jonger dan 16?', 'Autoriteit Persoonsgegevens', 'Singapore', 'Iets melden']) await ziet(s); await foto('privacy');
     // het toestelnummer verdwijnt als de wachttijd voorbij is
     assert.equal(await js(`!!localStorage.getItem('wki-toestel')`), true); await js(`localStorage.setItem('wki-toestel-tot', String(Date.now() - 1))`); await ga('/wki/privacy/'); await ziet('Wie ik ben'); await ga('/wki/'); await ziet('Kies een munt'); assert.equal(await js(`localStorage.getItem('wki-toestel')`), null); await ga('/wki/privacy/'); await past(); await klik('EN'); await ziet('Having your find removed');
     await ga('/wki/'); await ziet('Where will I go?'); await past(); assert.equal(await js('document.documentElement.lang'), 'en'); await klik('NL');
