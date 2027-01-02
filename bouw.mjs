@@ -20,7 +20,7 @@ export async function bouw({ uit, site, supabaseUrl, supabaseSleutel, contact })
     Object.entries({ BASIS, SITE: site, SUPABASE_URL: supabaseUrl, SUPABASE_SLEUTEL: supabaseSleutel, CONTACT: contact }).map(([k, v]) => `export const ${k} = ${JSON.stringify(v)};\n`).join('') +
     "export const adres = code => BASIS + code + '/';\n");
 
-  const OMS = 'In Europa reis ik heel ver. Maar hoe ver? Vind je mij? Scan mij en zet mij op de kaart!';
+  const OMS = 'Munten reizen heel ver door Europa. Maar hoe ver? Vind je een munt met een QR-sticker? Scan hem en zet hem op de kaart!';
   const html = ({ pagina, munt = '', titel = 'Waar kom ik?', pad = '', zoekbaar = true }) => `<!DOCTYPE html>
 <html lang="nl" data-pagina="${pagina}" data-munt="${munt}">
 <head>
@@ -45,7 +45,7 @@ ${zoekbaar ? '' : '<meta name="robots" content="noindex">\n'}<meta property="og:
 </head>
 <body>
 <header class="boven" id="boven"></header>
-<main id="main"><div class="intro"><h1>Waar kom ik?</h1>${pagina === 'thuis' ? `<p>In Europa reis ik heel ver. Maar hoe ver? Benieuwd? Doe mee! Vind je mij? Scan mij en zet mij op de kaart!</p>` : ''}<noscript><p>Zet JavaScript aan om de kaart te zien. / Turn on JavaScript to see the map.</p></noscript></div></main>
+<main id="main"><div class="intro"><h1>Waar kom ik?</h1>${pagina === 'thuis' ? `<p>Munten reizen heel ver door Europa. Maar hoe ver? Benieuwd? Doe mee! Vind je een munt met een QR-sticker? Scan hem en zet hem op de kaart!</p>` : ''}<noscript><p>Zet JavaScript aan om de kaart te zien. / Turn on JavaScript to see the map.</p></noscript></div></main>
 <footer id="voet"></footer>
 </body>
 </html>

@@ -8,7 +8,8 @@ Vraag akkoord voordat je iets online zet, pusht, in Supabase verandert of gegeve
 - De projectnaam is altijd **Waar kom ik?**, ook in het Engels. In het Engels staat "Where will I go?" er klein onder. Overige teksten worden wel vertaald.
 - Toon bezoekers geen muntcodes. Een munt heet "2 euro, reeks 1". De code staat alleen in het adres en op de beheerpagina.
 - Onder de strijd staat per reeks het aantal plaatsen ("15 plaatsen"), niet "postcodes ingekleurd".
-- Alle teksten staan in de ik-vorm: op de site praat de munt zelf, op de privacypagina de maker. Nooit "wij" of "we". Dit gaat voor de zinnen in de masterprompt.
+- Op de startpagina is nog geen munt gekozen, dus daar staat geen "ik", "mij" of "mijn" (behalve in de projectnaam) en geen tegel "Ik sta nog niet op de kaart".
+- Alle andere teksten staan in de ik-vorm: op de pagina van een munt praat de munt zelf, op de privacypagina de maker. Nooit "wij" of "we". Dit gaat voor de zinnen in de masterprompt.
 - Bij elke vondst staat ook de tijd (Nederlandse tijd), bijvoorbeeld voor een markt waar een munt snel rondgaat.
 - De site vraagt bezoekers om eerlijk te spelen en niets te manipuleren.
 - GitHub-gebruikersnaam: HaoMin2010, dus de site komt op https://haomin2010.github.io/wki/

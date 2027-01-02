@@ -57,6 +57,9 @@ try {
   await stap('algemene pagina op 360 pixels, zonder codes', async () => {
     await ga('/wki/'); await ziet('Welke reeks komt het verst?'); await past();
     assert.ok(!/WKI/.test(await js('document.body.innerText'))); await foto('thuis'); assert.ok(!/\b(we|wij|ons|onze)\b/i.test(await js('document.body.innerText'))); await ziet('Speel je eerlijk mee?');
+    // Zonder gekozen munt praat er geen munt: alleen de projectnaam bevat 'ik'.
+    const tekst = async () => (await js(`document.querySelector('main').innerText`)).replaceAll('Waar kom ik?', '').replaceAll('Where will I go?', '');
+    assert.doesNotMatch(await tekst(), /\b(ik|mij|mijn)\b/i); await klik('EN'); await ziet('Choose a coin'); assert.doesNotMatch(await tekst(), /\b(I|me|my)\b/); await klik('NL'); await js(`localStorage.removeItem('taal')`);
   });
   await stap('kaartgebaren met echte aanrakingen', async () => {
     await js(`document.querySelector('.kaart canvas').scrollIntoView({ block: 'center' })`); await wacht(300);
@@ -153,7 +156,7 @@ try {
     await ga('/wki/'); await ziet('Where will I go?'); await past(); assert.equal(await js('document.documentElement.lang'), 'en'); await klik('NL');
   });
   await stap('database onbereikbaar geeft een nette melding', async () => {
-    const voor = klachten.length; await p('Network.setBlockedURLs', { urls: ['*nep-supabase*'] }); await ga('/wki/'); await ziet('Ik ben nu niet bereikbaar.');
+    const voor = klachten.length; await p('Network.setBlockedURLs', { urls: ['*nep-supabase*'] }); await ga('/wki/'); await ziet('De kaart is nu niet bereikbaar.');
     await p('Network.setBlockedURLs', { urls: [] }); await klik('Probeer opnieuw'); await ziet('Welke reeks komt het verst?'); klachten.splice(voor);
   });
   const vreemd = [...new Set(verkeer.map(v => v.url).filter(u => /^https?:/.test(u) && !u.startsWith(U)))];
