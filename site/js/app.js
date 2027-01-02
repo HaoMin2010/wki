@@ -21,7 +21,7 @@ const zoekPlek = maakZoeker(api.haalBestand);
 
 /* ---------- onderdelen ---------- */
 const kop = (...k) => el('h1', { tabindex: -1, ...(k.length === 1 && k[0] === TITEL ? { lang: 'nl' } : {}) }, ...k);
-const kaartvak = k => { opruimen.push(k.weg); return el('div', { class: 'kaartvak' }, k.vak, el('p', { class: 'bronnen' }, t('bron'))); };
+const kaartvak = k => { opruimen.push(k.weg); return el('div', { class: 'kaartvak' }, k.vak, el('p', { class: 'bronnen' }, t('bron'), ' ', el('a', { href: 'https://creativecommons.org/licenses/by/4.0/deed.nl', rel: 'noreferrer' }, 'CC BY 4.0'))); };
 const foutvak = (sleutel, w) => el('div', { class: 'fout', role: 'alert' }, el('strong', {}, t(sleutel)), t(sleutel + 'Uitleg', w));
 const eerlijk = (tekst = 'eerlijk') => el('p', {}, el('strong', {}, t('eerlijkKop')), ' ', t(tekst));
 const intro = () => [kop(TITEL), t('ondertitel') ? el('p', { class: 'ondertitel' }, t('ondertitel')) : null, el('p', {}, t('intro'))];
@@ -134,7 +134,7 @@ function schermScan(m) {
   else {
     const g = geo.gebieden.get(staat.plek.postcode);
     blad.append(el('div', { class: 'plek', tabindex: -1 }, t('jeBent'), el('b', {}, g ? g.p : land(staat.plek.land)), g ? `${g.l}, ${g.v}` : ''));
-    if (!isStart) blad.append(veld('input', 'naam', 20), veld('textarea', 'bericht', 140, { rows: 3 }), eerlijk());
+    if (!isStart) blad.append(el('p', {}, t('openbaar')), veld('input', 'naam', 20), veld('textarea', 'bericht', 140, { rows: 3 }), eerlijk());
     blad.append(el('button', { class: 'knop', type: 'button', disabled: staat.bezig || (isStart && !g), onclick: zetOpKaart }, t(staat.bezig ? 'bezig' : isStart ? 'startZet' : 'zet')),
       el('button', { class: 'klein-knop', type: 'button', disabled: staat.bezig, onclick: bepaal }, t('andere')));
   }

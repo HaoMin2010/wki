@@ -94,7 +94,7 @@ try {
     await gps(52.0907, 5.1214, 900); await klik('Probeer opnieuw'); await ziet('Je locatie is nog te onnauwkeurig.');
     await gps(52.75, 5.35); await klik('Probeer opnieuw'); await ziet('Je bent op het water.');
     await gps(50.9413, 6.9583); await klik('Probeer opnieuw'); await ziet('Duitsland');
-    await gps(52.0907, 5.1214); await klik('Opnieuw bepalen'); await ziet('3512'); await ziet('Speel niet vals en manipuleer niets.'); await past();
+    await gps(52.0907, 5.1214); await klik('Opnieuw bepalen'); await ziet('3512'); await ziet('Speel niet vals en manipuleer niets.'); await ziet('Jonger dan 16?'); await past();
   });
   const KWAAD = '<img src=x onerror=alert(1)>';
   await stap('pinnen, met behoud van tekst bij wisselen van taal', async () => {
@@ -152,7 +152,9 @@ try {
   });
   await stap('404, privacy en Engels', async () => {
     const voor = klachten.length; await ga('/wki/bestaat-niet'); await ziet('Deze pagina bestaat niet.'); klachten.splice(voor); // de 404 zelf hoort zo
-    await ga('/wki/privacy/'); await ziet('Je vondst laten verwijderen'); await past(); await klik('EN'); await ziet('Having your find removed');
+    await ga('/wki/privacy/'); await ziet('Je vondst laten verwijderen'); for (const s of ['Wie ik ben', 'gerechtvaardigd belang', 'jouw toestemming', 'Jonger dan 16?', 'Autoriteit Persoonsgegevens', 'Singapore', 'Iets melden']) await ziet(s); await foto('privacy');
+    // het toestelnummer verdwijnt als de wachttijd voorbij is
+    assert.equal(await js(`!!localStorage.getItem('wki-toestel')`), true); await js(`localStorage.setItem('wki-toestel-tot', String(Date.now() - 1))`); await ga('/wki/privacy/'); await ziet('Wie ik ben'); await ga('/wki/'); await ziet('Kies een munt'); assert.equal(await js(`localStorage.getItem('wki-toestel')`), null); await ga('/wki/privacy/'); await past(); await klik('EN'); await ziet('Having your find removed');
     await ga('/wki/'); await ziet('Where will I go?'); await past(); assert.equal(await js('document.documentElement.lang'), 'en'); await klik('NL');
   });
   await stap('database onbereikbaar geeft een nette melding', async () => {

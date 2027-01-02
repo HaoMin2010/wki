@@ -19,11 +19,17 @@ const roep = (functie, args, token) => stuur('/rest/v1/rpc/' + functie, args, to
 // munten zoals de schermen ze gebruiken: { code, waarde, reeks, vondsten: [{ nr, plek, dag, naam, bericht, wacht, start }] }
 export const haalMunten = code => roep('openbaar', code ? { p_code: code } : {});
 // Een willekeurig nummer voor dit toestel, alleen voor de regel "12 uur per munt per toestel". Ontstaat pas bij de eerste pin.
+// Het nummer verdwijnt zodra de site na de wachttijd weer opengaat: langer bewaren is nergens voor nodig.
 let noodnummer = null; // als de browser niets wil bewaren
+const NUMMER = 'wki-toestel', TOT = 'wki-toestel-tot', WACHTTIJD = 12 * 3600e3 + 300e3;
+function ruimOp() { try { if (!(Number(localStorage.getItem(TOT)) > Date.now())) { localStorage.removeItem(NUMMER); localStorage.removeItem(TOT); } } catch {} }
+ruimOp();
 function toestel(maak) {
+  ruimOp();
   try {
-    let n = localStorage.getItem('wki-toestel');
-    if (!/^[0-9a-f-]{36}$/.test(n ?? '')) { n = null; if (maak) localStorage.setItem('wki-toestel', n = crypto.randomUUID()); }
+    let n = localStorage.getItem(NUMMER);
+    if (!/^[0-9a-f-]{36}$/.test(n ?? '')) { n = null; if (maak) localStorage.setItem(NUMMER, n = crypto.randomUUID()); }
+    if (maak) localStorage.setItem(TOT, String(Date.now() + WACHTTIJD));
     return n;
   } catch { return maak ? noodnummer ??= crypto.randomUUID() : noodnummer; }
 }

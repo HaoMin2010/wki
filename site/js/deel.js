@@ -21,5 +21,6 @@ export async function deelplaatje(m) {
   x.font = '850 128px Gabarito'; x.fillText(km(r.gereisd), 64, 332);
   x.font = '500 44px Gabarito'; x.fillText(`${t('gereisd')}, ${tn('vinders', r.vinders)}`, 64, 392);
   x.font = '700 44px Gabarito'; x.fillText(muntVol(m), 64, 1286);
+  x.font = '500 24px Gabarito'; x.textAlign = 'right'; x.fillStyle = '#3d5b69'; x.fillText(t('bronKort'), 1016, 1322); // verplichte naamsvermelding, ook op een los plaatje
   return c;
 }
