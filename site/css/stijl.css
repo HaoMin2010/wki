@@ -161,6 +161,28 @@ footer .demo a { display: inline-block; padding: 9px 14px 9px 0; }
 .fout li + li { margin-top: 6px; }
 .laden { padding: 40px 0; color: var(--inkt-zacht); }
 .tekst h2 { margin-top: 34px; } .tekst p, .tekst li { margin-top: 10px; max-width: 62ch; } .tekst ul { list-style: disc; padding-left: 22px; }
+.tekst h3 { margin-top: 30px; font-size: 1.25rem; }
+.spring { display: flex; flex-wrap: wrap; gap: 4px 24px; max-width: none !important; } .spring a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; }
+
+/* spelregels */
+.spel { max-width: 980px; margin-top: 30px; }
+.spel h2, .tekst h2.groot { font-size: clamp(2.1rem, 9vw, 3.2rem); font-weight: 850; letter-spacing: -.03em; }
+.tekst h2.groot { margin-top: 64px; }
+.spel p, .spel li:not(.regel) { max-width: 62ch; text-wrap: pretty; } .spel > p { margin-top: 14px; }
+.spel h3 { font-size: 1.6rem; letter-spacing: -.015em; } .spel .tussen { margin-top: 44px; }
+.spel h4 { margin: 0; font-size: 1.3rem; line-height: 1.15; font-weight: 750; }
+.regel { margin-top: 40px; } .tussen + ol > .regel:first-child { margin-top: 20px; }
+.regel > div > * + * { margin-top: 10px; } .regel > div > .welniet { margin-top: 18px; }
+.plaat { display: block; width: 100%; max-width: 300px; height: auto; margin-bottom: 14px; }
+.spel ul { display: grid; gap: 8px; } .spel ul li { position: relative; padding-left: 24px; }
+.spel ul li::before { content: ''; position: absolute; left: 3px; top: .5em; width: 9px; height: 9px; border-radius: 50%; background: var(--inkt); }
+.spel .wel li::before { background: var(--r2); } .spel .niet li::before { background: var(--fout); }
+.welniet { display: grid; gap: 28px 40px; } .welniet ul, .welniet.los p { margin-top: 10px; } .welniet.los { margin: 44px 0 30px; }
+@media (min-width: 700px) {
+  .regel { display: grid; grid-template-columns: 280px 1fr; gap: 40px; align-items: center; } .plaat { margin: 0; }
+  .regel.boven-uit { align-items: start; }
+  .welniet { grid-template-columns: 1fr 1fr; }
+}
 .veld input[type=email], .veld input[type=password] { min-height: 50px; }
 footer a { display: inline-block; padding: 9px 14px 9px 0; }
 .test { display: inline-block; padding: 2px 12px; border-radius: 99px; background: var(--inkt); color: #fff; font-weight: 650; }

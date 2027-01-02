@@ -24,6 +24,7 @@ const kop = (...k) => el('h1', { tabindex: -1, ...(k.length === 1 && k[0] === TI
 const kaartvak = k => { opruimen.push(k.weg); return el('div', { class: 'kaartvak' }, k.vak, el('p', { class: 'bronnen' }, t('bron'), ' ', el('a', { href: 'https://creativecommons.org/licenses/by/4.0/deed.nl', rel: 'noreferrer' }, 'CC BY 4.0'))); };
 const foutvak = (sleutel, w) => el('div', { class: 'fout', role: 'alert' }, el('strong', {}, t(sleutel)), t(sleutel + 'Uitleg', w));
 const eerlijk = (tekst = 'eerlijk') => el('p', {}, el('strong', {}, t('eerlijkKop')), ' ', t(tekst));
+const regelLink = () => el('p', { class: 'ruimte' }, el('a', { href: BASIS + 'privacy/#spelregels' }, t('regelLink')));
 const intro = () => [kop(TITEL), t('ondertitel') ? el('p', { class: 'ondertitel' }, t('ondertitel')) : null, el('p', {}, t('intro'))];
 const stukvak = () => el('div', { class: 'fout ruimte', role: 'alert' }, el('strong', {}, t('stuk')), el('p', {}, t('stukUitleg')), el('button', { class: 'klein-knop ruimte', type: 'button', onclick: start }, t('opnieuw')));
 
@@ -36,7 +37,7 @@ function schermThuis() {
   const kiezer = el('section', { class: 'sectie' }, el('h2', {}, t('kies')), [1, 2].map(n => el('div', { class: `reeks r${n}` }, el('h3', {}, t('reeks', { n })),
     el('ul', {}, munten.filter(m => m.reeks === n).map(m => el('li', {}, el('a', { href: adres(m.code), 'aria-label': m.geblokkeerd ? `${muntVol(m)}, ${t('vervallen')}` : muntVol(m), class: m.geblokkeerd ? 'vervallen' : null }, muntSvg(m, 54), m.geblokkeerd ? el('span', {}, t('vervallen')) : null)))))));
   const thuis = el('div', { class: 'thuis' }, el('div', { class: 'intro' }, intro(), actief.length ? teller : null), kaartvak(maakKaart({ munten })), kiezer);
-  if (!actief.length) { thuis.append(el('section', { class: 'sectie' }, eerlijk('eerlijkThuis'))); return [thuis]; }
+  if (!actief.length) { thuis.append(el('section', { class: 'sectie' }, eerlijk('eerlijkThuis'), regelLink())); return [thuis]; }
 
   const per = [1, 2].map(n => { const mn = munten.filter(m => m.reeks === n), q = bezocht(mn); return { n, som: mn.reduce((s, m) => s + reken(m).verst, 0), pl: plaatsenVan(q), pr: provinciesVan(q) }; });
   const strijd = el('section', { class: 'sectie' }, el('h2', {}, t('strijd')), el('div', { class: 'strijd' },
@@ -47,7 +48,7 @@ function schermThuis() {
   const rij = (label, f, w) => { const q = top(f); return q.r[f] ? el('div', {}, el('dt', {}, label), el('dd', {}, el('b', {}, w(q.r[f]))), el('a', { href: adres(q.m.code), 'aria-label': muntVol(q.m) }, muntSvg(q.m, 44), t('reeks', { n: q.m.reeks }))) : null; };
   const rijen = [rij(t('verst'), 'verst', km), rij(t('sprong'), 'sprong', km), rij(t('stilte'), 'stil', n => tn('dagen', n)), rij(t('meeste'), 'vinders', n => tn('vinders', n))].filter(Boolean);
   thuis.append(strijd); if (rijen.length) thuis.append(el('section', { class: 'sectie' }, el('h2', {}, t('records')), el('dl', { class: 'records' }, rijen)));
-  thuis.append(el('section', { class: 'sectie' }, el('h2', {}, t('eerlijkKop')), el('p', {}, t('eerlijkThuis'))));
+  thuis.append(el('section', { class: 'sectie' }, el('h2', {}, t('eerlijkKop')), el('p', {}, t('eerlijkThuis')), regelLink()));
   return [thuis];
 }
 
@@ -184,6 +185,7 @@ function teken(focus = false) {
 
 async function start() {
   staat.stuk = false; teken();
+  if (pagina === 'privacy' && location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView(); // de tekst bestaat pas na het tekenen
   if (pagina !== 'thuis' && pagina !== 'munt') return;
   const sleutel = pagina === 'munt' ? window.pakSleutel?.() : null;
   if (sleutel) Object.assign(staat, { sleutel, mag: null, scherm: 'spoor', plek: null, gpsFout: null, pinFout: null, gepind: null, startKlaar: false });

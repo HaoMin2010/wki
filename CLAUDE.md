@@ -22,6 +22,7 @@ Vraag akkoord voordat je iets online zet, pusht, in Supabase verandert of gegeve
 | Map | Inhoud |
 |---|---|
 | `site/` | Broncode van de site. `js/app.js` start; `js/plek.js` zet gps om; `js/kaart.js` tekent |
+| `site/js/spel.js` | Spelregels met tekeningen, bovenaan de privacypagina. Pas deze tekst aan als een spelregel verandert |
 | `bouw.mjs` | Maakt `dist/`, met een pagina per munt. Leest `instellingen.json` en `munten.json` (beide openbaar) |
 | `supabase/migrations/` | Tabellen, rechten en functies. Alle regels worden hier afgedwongen |
 | `tests/` | Zie hieronder |

@@ -1,6 +1,7 @@
 import { el } from './dom.js';
 import { taal } from './taal.js';
 import { CONTACT } from './instellingen.js';
+import { spelregels, spelKop } from './spel.js';
 
 const naar = (url, tekst) => el('a', { href: url, rel: 'noreferrer' }, tekst);
 const mail = () => naar('mailto:' + CONTACT, CONTACT);
@@ -51,6 +52,9 @@ const INHOUD = {
 const zin = x => typeof x === 'function' ? x() : [x];
 export function schermPrivacy() {
   const [titel, delen] = INHOUD[taal];
-  return [el('div', { class: 'tekst intro' }, el('h1', { tabindex: -1 }, titel), delen.map(([kop, x]) => [el('h2', {}, kop),
+  return [el('div', { class: 'tekst intro' }, el('h1', { tabindex: -1 }, taal === 'nl' ? 'Spelregels en privacy' : 'Rules and privacy'),
+    el('p', { class: 'spring' }, el('a', { href: '#spelregels' }, spelKop()), el('a', { href: '#privacy' }, titel))),
+  spelregels(),
+  el('section', { class: 'tekst', id: 'privacy' }, el('h2', { class: 'groot' }, titel), delen.map(([kop, x]) => [el('h3', {}, kop),
     Array.isArray(x) ? el('ul', {}, x.map(r => el('li', {}, ...zin(r)))) : el('p', {}, ...zin(x))]).flat())];
 }
